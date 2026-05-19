@@ -1,0 +1,7 @@
+{
+  "name": "metar-taf-card",
+  "render_readme": true,
+  "filename": "metar-taf-card.js",
+  "content_in_root": true,
+  "homeassistant": "2024.4.0"
+}
