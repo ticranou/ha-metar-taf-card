@@ -110,8 +110,12 @@ class MetarTafCard extends HTMLElement {
     const history = a.history || [];
 
     // Title
+    const cleanName = (a.station_name || "")
+      .split(",")[0]
+      .replace(/\s+(Arpt|Airport|Aerodrome|Aérodrome|AB|AAF|AFB|Intl|International)\.?$/i, "")
+      .trim();
     this._root.querySelector(".mt-title").textContent =
-      a.icao && a.station_name ? `${a.icao} · ${a.station_name}` : (a.station_name || a.icao || "—");
+      a.icao && cleanName ? `${a.icao} · ${cleanName}` : (cleanName || a.icao || "—");
     this._root.querySelector(".mt-time").textContent = a.observed_at
       ? new Date(a.observed_at).toLocaleString("fr-FR", {
           day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit",
@@ -523,7 +527,7 @@ function renderClouds(clouds, ceiling) {
 }
 
 function renderSparkline(values, label) {
-  const W = 220, H = 70, pad = 4;
+  const W = 220, H = 90, pad = 4;
   const clean = values.map((v) => (typeof v === "number" && isFinite(v) ? v : null));
   const nums = clean.filter((v) => v != null);
   if (nums.length < 2) {
@@ -686,7 +690,7 @@ const CSS = `
 
   .mt-strip {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
     margin-bottom: 12px;
   }
@@ -707,12 +711,11 @@ const CSS = `
 
   .mt-row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-    gap: 6px;
-    align-items: stretch;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
   }
   .mt-cell { background: var(--mt-cell-bg); border-radius: 8px; padding: 8px; min-width: 0; }
-  .mt-clouds-cell { padding: 6px; min-height: 200px; display: flex; }
+  .mt-clouds-cell { padding: 6px; min-height: 220px; display: flex; }
   .mt-clouds { flex: 1 1 auto; min-height: 0; display: flex; }
   .mt-clouds > svg { flex: 1 1 auto; width: 100%; height: 100%; }
   .mt-dial-split {
@@ -738,20 +741,20 @@ const CSS = `
     color: var(--mt-text);
     border-radius: 6px; padding: 8px 10px;
     font-family: ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
-    font-size: 12.5px; line-height: 1.5; white-space: pre-wrap; margin: 0 0 10px;
+    font-size: 14.5px; line-height: 1.55; white-space: pre-wrap; margin: 0 0 10px;
   }
   .mt-taf {
     background: var(--mt-taf-bg);
     color: var(--mt-text);
     border-radius: 6px; padding: 8px 10px;
     font-family: ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
-    font-size: 12.5px; line-height: 1.5;
+    font-size: 14.5px; line-height: 1.55;
     margin-bottom: 10px;
   }
   .mt-taf-section { margin-top: 4px; margin-bottom: 12px; }
   .mt-section-title { font-size: 18px; font-weight: 700; margin-bottom: 6px; color: var(--mt-text); }
   .mt-sparks {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
   }
   .mt-sparks > div { background: var(--mt-spark-bg); border-radius: 6px; padding: 4px; min-width: 0; }
 
